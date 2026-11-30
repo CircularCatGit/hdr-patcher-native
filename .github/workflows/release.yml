@@ -1,0 +1,39 @@
+name: Build & Release Windows EXE
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Package Windows EXE
+        run: npx @electron/packager . "HDR Patcher" --platform=win32 --arch=x64 --out=dist --overwrite --ignore="^/dist"
+
+      - name: Zip packaged app
+        shell: pwsh
+        run: Compress-Archive -Path "dist\HDR Patcher-win32-x64\*" -DestinationPath "HDR-Patcher-${{ github.ref_name }}-win64.zip"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: HDR-Patcher-${{ github.ref_name }}-win64.zip
+          name: ${{ github.ref_name }} - Windows x64 (NVIDIA NVENC)
+          body: Native Windows desktop release with NVIDIA NVENC 10-bit HEVC HDR10 encoding.

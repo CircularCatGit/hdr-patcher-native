@@ -1,0 +1,1 @@
+{"name":"hdr-patcher-native","version":"1.0.0","main":"electron-main.js","scripts":{"start":"electron ."},"devDependencies":{"@electron/packager":"^20.3.1"}}

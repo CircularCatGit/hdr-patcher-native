@@ -23,9 +23,9 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
-
+        
       - name: Package Windows EXE
-        run: npx @electron/packager . "HDR Patcher" --platform=win32 --arch=x64 --out=dist --overwrite --ignore="^/dist"
+        run: npx @electron/packager . "HDR Patcher" --platform=win32 --arch=x64 --electron-version=33.4.11 --out=dist --overwrite --ignore="^/dist"
 
       - name: Zip packaged app
         shell: pwsh
